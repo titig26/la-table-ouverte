@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Table ouverte — Le grand livre des recettes de grand-mère</title>
+<meta name="description" content="Vingt recettes françaises de grand-mère, illustrées, détaillées pas à pas : soupes, mijotés, gratins, tartes, desserts et goûters. Gratuit, sans publicité, sans inscription.">
+<meta name="theme-color" content="#f2f5f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+<style>
+:root{
+  --bg:#f2f5f0; --surface:#ffffff; --ink:#1c2a21; --muted:#5b6b60; --line:#d9e1d6;
+  --accent:#a3213f; --accent-ink:#ffffff; --sage:#4f7a5a; --butter:#f2c94c;
+  --cream:#f4ecd8; --shadow:0 20px 60px -20px rgba(28,42,33,.18);
+  --shadow-sm:0 4px 16px -8px rgba(28,42,33,.15);
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --r:20px;
+}
+html[data-theme="dark"]{
+  --bg:#0e1611; --surface:#182219; --ink:#ecf2ea; --muted:#9db0a3; --line:#293428;
+  --accent:#f06e8b; --accent-ink:#180810; --sage:#82b78e; --butter:#f5cd54;
+  --cream:#241c10; --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  --shadow-sm:0 4px 16px -8px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s;
+}
+img{max-width:100%;display:block}
+button{font-family:var(--head);cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--butter);color:#1c2a21}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+main{min-height:60vh;padding-bottom:80px}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+
+#float{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.float-item{position:absolute;top:-40px;user-select:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12));animation:drift linear infinite;opacity:.55}
+@keyframes drift{
+  0%{transform:translateY(0) rotate(0)}
+  100%{transform:translateY(calc(100vh + 80px)) rotate(360deg)}
+}
+
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand-mark{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--butter),var(--accent));display:grid;place-items:center;font-size:1.2rem;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
+nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+nav a{font-family:var(--head);font-weight:500;font-size:.95rem;padding:10px 14px;border-radius:999px;transition:background .2s,color .2s;position:relative}
+nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.nav-badge{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:.72rem;line-height:18px;text-align:center;font-family:var(--head);font-weight:700;margin-left:4px;vertical-align:1px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;font-size:1.15rem;transition:transform .2s,border-color .2s;margin-left:8px}
+.icon-btn:hover{transform:rotate(-12deg);border-color:var(--sage)}
+#menuBtn{display:none}
+@media(max-width:860px){
+  nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--surface);border-bottom:2px solid var(--line);padding:8px;transform:translateY(-110%);transition:transform .3s;z-index:49;border-radius:0 0 var(--r) var(--r)}
+  nav.open{transform:none}
+  nav a{padding:14px 18px;border-radius:12px}
+  #menuBtn{display:grid}
+}
+
+.hero{position:relative;padding:60px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:24px;padding:36px 0 24px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1.hero-title{
+  font-family:var(--head);font-weight:800;font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:.94;letter-spacing:-.04em;margin:0 0 22px;
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink) 55%,var(--accent) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+h1.hero-title em{font-style:italic;font-family:var(--body);font-weight:400;-webkit-text-fill-color:var(--accent);color:var(--accent);letter-spacing:-.02em}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:48ch;margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:1rem;padding:14px 24px;border-radius:999px;border:none;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px var(--accent)}
+.btn-ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--sage);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.hero-stats .stat{display:flex;flex-direction:column;gap:2px}
+.hero-stats .stat strong{font-family:var(--head);font-weight:800;font-size:1.8rem;letter-spacing:-.03em;background:linear-gradient(135deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stats .stat span{font-size:.85rem;color:var(--muted)}
+
+.scene-wrap{position:relative;display:grid;place-items:center}
+.scene{width:100%;max-width:420px;filter:drop-shadow(0 30px 40px -20px rgba(28,42,33,.3))}
+.bob{animation:bob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bob.d1{animation-delay:-1s}.bob.d2{animation-delay:-2s}.bob.d3{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+.steam{fill:none;stroke:var(--muted);stroke-width:4;stroke-linecap:round;stroke-dasharray:40 60;animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%{stroke-dashoffset:100;opacity:0}30%{opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
+
+.section{padding:60px 0 20px;position:relative;z-index:1}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2{font-family:var(--head);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;margin:0;line-height:1.05}
+.section-head h2 em{font-family:var(--body);font-style:italic;font-weight:400;color:var(--accent)}
+.section-head .sub{color:var(--muted);max-width:52ch;margin:6px 0 0;font-size:1rem}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.pill{font-family:var(--head);font-weight:600;font-size:.9rem;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
+.pill:hover{border-color:var(--sage);transform:translateY(-1px)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s;
+  box-shadow:var(--shadow-sm);
+}
+.card:hover{transform:translateY(-6px) rotate(-.3deg);box-shadow:var(--shadow);border-color:var(--sage)}
+.card-link{display:block}
+.card-art{width:100%;aspect-ratio:4/3;display:block;transition:transform .6s}
+.card:hover .card-art{transform:scale(1.06)}
+.card-img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--line)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .card-img img{transform:scale(1.08)}
+.card-body{padding:18px 20px 22px}
+.card-reg{font-family:var(--head);font-weight:600;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.card h3{font-family:var(--head);font-weight:700;font-size:1.25rem;letter-spacing:-.015em;margin:0 0 10px;line-height:1.15}
+.card-meta{display:flex;gap:14px;font-size:.86rem;color:var(--muted);font-family:var(--head);font-weight:500;flex-wrap:wrap}
+.card-fav{
+  position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);color:var(--accent);font-size:1.2rem;
+  display:grid;place-items:center;transition:transform .2s,background .2s;z-index:3;
+}
+.card-fav:hover{transform:scale(1.15)}
+.card-fav[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+.recipe-page{max-width:900px;margin:0 auto;padding:36px 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;color:var(--muted);margin-bottom:24px;padding:8px 14px;border-radius:999px;transition:background .2s}
+.back:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.recipe-header{margin-bottom:32px}
+.recipe-header h1{font-family:var(--head);font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1;margin:8px 0 16px}
+.recipe-meta{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0}
+.recipe-meta .m{display:flex;flex-direction:column;gap:2px}
+.recipe-meta .m span{font-family:var(--head);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.recipe-meta .m strong{font-family:var(--head);font-weight:700;font-size:1.05rem}
+.recipe-hero{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;margin-bottom:32px;box-shadow:var(--shadow)}
+.recipe-hero svg{width:100%;height:100%;display:block}
+.histoire{background:var(--cream);border-left:5px solid var(--butter);padding:18px 22px;border-radius:12px;margin:24px 0;font-style:italic;color:var(--ink)}
+.histoire::before{content:"“";font-family:Georgia;font-size:3rem;line-height:0;vertical-align:-.4em;color:var(--butter);margin-right:6px}
+
+.servings{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r);margin:20px 0;font-family:var(--head);font-weight:600}
+.servings button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.3rem;transition:all .2s;display:grid;place-items:center}
+.servings button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:scale(1.08)}
+.servings .num{font-size:1.2rem}
+
+.cols{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:36px}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:24px}}
+h4{font-family:var(--head);font-weight:800;font-size:1.35rem;margin:0 0 16px;letter-spacing:-.02em}
+ul.ing{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+ul.ing label{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .15s}
+ul.ing label:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ul.ing input{margin:6px 0 0;width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
+ul.ing input:checked+span{text-decoration:line-through;color:var(--muted)}
+
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{
+  counter-increment:s;position:relative;padding:16px 18px 16px 58px;border-radius:14px;
+  margin-bottom:8px;cursor:pointer;transition:background .2s,color .3s;
+  animation:stepIn .5s both;animation-delay:calc(var(--i) * 80ms);
+}
+@keyframes stepIn{from{opacity:0;transform:translateY(12px)}}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:14px;top:15px;width:32px;height:32px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-family:var(--head);font-weight:800;
+  display:grid;place-items:center;font-size:.95rem;
+}
+ol.steps li:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ol.steps li.done{opacity:.5;text-decoration:line-through}
+
+.tip{background:var(--surface);border:2px solid var(--butter);border-radius:16px;padding:20px 24px;margin-top:32px}
+.tip strong{font-family:var(--head);font-weight:800;display:block;margin-bottom:6px;color:var(--accent)}
+.tip p{margin:0;color:var(--ink)}
+
+.actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.actions .btn{flex:1;justify-content:center;min-width:140px}
+
+#cookMode{
+  position:fixed;inset:0;background:var(--bg);z-index:100;display:none;
+  padding:24px;overflow:auto;
+}
+#cookMode.open{display:block;animation:fadeIn .35s}
+@keyframes fadeIn{from{opacity:0}}
+.cook-inner{max-width:900px;margin:0 auto;min-height:calc(100vh - 48px);display:flex;flex-direction:column}
+.cook-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.cook-progress{font-family:var(--head);font-weight:700;color:var(--muted)}
+.cook-step{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.cook-step-num{font-family:var(--head);font-weight:800;font-size:clamp(4rem,15vw,8rem);letter-spacing:-.06em;line-height:.85;
+  background:linear-gradient(135deg,var(--accent),var(--butter));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
+.cook-step-text{font-family:var(--body);font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.45;max-width:30ch;font-weight:500}
+.cook-controls{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
+.cook-controls .btn{flex:1;min-width:120px;justify-content:center}
+.cook-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:24px}
+.cook-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--butter));transition:width .4s}
+
+.timer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:20px;padding:14px;background:var(--surface);border-radius:12px;border:1px solid var(--line)}
+.timer button{font-family:var(--head);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.timer button:hover{background:var(--ink);color:var(--bg)}
+.timer .disp{font-family:var(--head);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin-left:auto;font-variant-numeric:tabular-nums;color:var(--accent)}
+
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 24px;align-items:center}
+.search{flex:1 1 280px;position:relative}
+.search input{
+  width:100%;padding:14px 20px 14px 48px;border:2px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-family:var(--body);font-size:1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 20%,transparent)}
+.search::before{content:"🔍";position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1rem;opacity:.6;pointer-events:none}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty .big{font-size:3rem;margin-bottom:12px;opacity:.5}
+.empty h3{font-family:var(--head);font-weight:700;font-size:1.4rem;margin:0 0 8px;color:var(--ink)}
+
+.seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .3s,box-shadow .3s}
+.month:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.month.current{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.month h5{font-family:var(--head);font-weight:800;font-size:1.05rem;margin:0 0 4px;text-transform:capitalize}
+.month .now{font-family:var(--head);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.month .fruits{font-size:1.6rem;line-height:1.4;margin-bottom:10px}
+.month .names{font-size:.85rem;color:var(--muted);font-family:var(--body);line-height:1.5}
+
+.shop-list{list-style:none;padding:0;margin:0}
+.shop-list li{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;transition:opacity .3s,transform .3s}
+.shop-list li.done{opacity:.5}
+.shop-list li.done .shop-text{text-decoration:line-through}
+.shop-list input[type=checkbox]{width:20px;height:20px;accent-color:var(--sage);cursor:pointer}
+.shop-text{flex:1}
+.shop-remove{background:none;border:none;font-size:1.2rem;color:var(--muted);padding:4px 8px;border-radius:6px}
+.shop-remove:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+footer{border-top:1px solid var(--line);padding:40px 0;margin-top:60px;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.foot .brand{color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translate(-50%,120%);padding:14px 24px;
+  background:var(--ink);color:var(--bg);border-radius:999px;font-family:var(--head);font-weight:600;
+  box-shadow:var(--shadow);z-index:200;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.confetti i{
+  position:absolute;width:10px;height:14px;top:0;opacity:0;
+  animation:confettiFall 1.4s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes confettiFall{
+  0%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+  100%{opacity:0;transform:translateY(80vh) rotate(720deg) scale(.6)}
+}
+
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:6px}
+button:focus-visible,a:focus-visible{outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  #fx,#float{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="float" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap hbar">
+    <a href="#/" class="brand"><span class="brand-mark">🍲</span>La Table ouverte</a>
+    <nav id="nav">
+      <a href="#/" data-nav="/">Accueil</a>
+      <a href="#/catalogue" data-nav="/catalogue">Catalogue</a>
+      <a href="#/saisons" data-nav="/saisons">Fruits de saison</a>
+      <a href="#/favoris" data-nav="/favoris">Favoris<span class="nav-badge" data-fav-count hidden></span></a>
+      <a href="#/courses" data-nav="/courses">Courses<span class="nav-badge" data-course-count hidden></span></a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">🌙</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand"><span class="brand-mark">🍲</span>La Table ouverte</span>
+    <span>Recettes de grand-mère, gratuitement, sans publicité. Fait avec amour et beaucoup de beurre.</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="cookMode" role="dialog" aria-label="Mode cuisson"></div>
+
+<script>
+"use strict";
+
+const RECETTES = [
+{id:"soupe-oignon",t:"Soupe à l’oignon gratinée",reg:"Île-de-France",c:"Soupes",e:"🧅",bg:"#f2c94c",p:15,k:50,d:"Facile",b:4,u:"personnes",sf:[],
+o:"Les Halles de Paris en ont fait leur gloire : à l’aube, les forts allaient y tremper une croûte de pain et de fromage.",
+i:[[800,"g","d’oignons jaunes"],[40,"g","de beurre"],[1,"c. à soupe","de farine"],[10,"cl","de vin blanc sec"],[1,"l","de bouillon de bœuf"],[8,"tranches","de baguette"],[120,"g","de gruyère râpé"]],
+s:["Émincez finement les oignons et faites-les fondre dans le beurre à feu moyen 25 minutes, en remuant, jusqu’à ce qu’ils soient bien dorés.","Saupoudrez de farine, mélangez 1 minute, puis versez le vin blanc et laissez réduire.","Ajoutez le bouillon, salez, poivrez et laissez frémir 20 minutes.","Versez dans des bols allant au four, posez les tranches de pain et couvrez de gruyère.","Passez sous le gril 5 à 8 minutes, jusqu’à ce que le fromage gratine."],
+a:"Des oignons patiemment caramélisés font toute la différence : ne pressez pas cette étape.",
+v:"Plan en contre-plongée sur une soupière en grès sortant du four, croûte de gruyère bouillonnante, vapeur abondante, lumière chaude de fin de soirée, cuillère en bois posée à côté, 6 secondes, 16:9."},
+
+{id:"bourguignon",t:"Bœuf bourguignon",reg:"Bourgogne",c:"Mijotés",e:"🍷",bg:"#b0405a",p:30,k:180,d:"Moyen",b:6,u:"personnes",sf:[],
+o:"Né dans les fermes bourguignonnes, il servait à attendrir les morceaux de bœuf les plus rustiques en les faisant mijoter dans le vin du pays.",
+i:[[1200,"g","de bœuf (paleron, macreuse) en gros cubes"],[75,"cl","de vin rouge corsé"],[200,"g","de lardons"],[300,"g","de champignons de Paris"],[2,"","oignons"],[3,"","carottes"],[2,"gousses","d’ail"],[1,"c. à soupe","de farine"],[1,"","bouquet garni"]],
+s:["Faites dorer les lardons dans une cocotte, retirez-les, puis saisissez la viande par petites quantités dans la même graisse.","Remettez toute la viande, ajoutez les oignons émincés et les carottes en rondelles, saupoudrez de farine et mélangez.","Mouillez avec le vin, ajoutez l’ail, le bouquet garni, le sel et le poivre.","Couvrez et laissez mijoter 2 h 30 à feu très doux.","Faites sauter les champignons à la poêle et ajoutez-les avec les lardons 20 minutes avant la fin."],
+a:"Servez-le avec des pommes de terre vapeur ou des tagliatelles fraîches.",
+v:"Plan serré sur une cocotte en fonte dont on soulève le couvercle, vapeur qui s’échappe, sauce brun-rouge brillante, lumière dorée d’un dimanche après-midi, nappe à carreaux, 7 secondes, 16:9."},
+
+{id:"coq-au-vin",t:"Coq au vin",reg:"Bourgogne",c:"Mijotés",e:"🐓",bg:"#a3213f",p:25,k:120,d:"Moyen",b:6,u:"personnes",sf:[],
+o:"La légende l’attribue à César, mais c’est surtout le plat des auberges bourguignonnes du XIXe siècle, fait pour attendrir un vieux coq.",
+i:[[1,"","poulet fermier découpé (1,5 kg)"],[75,"cl","de vin rouge"],[150,"g","de lardons"],[250,"g","de champignons"],[2,"","carottes"],[2,"","oignons"],[2,"gousses","d’ail"],[1,"c. à soupe","de farine"],[3,"cl","de cognac"],[1,"","bouquet garni"]],
+s:["Faites dorer les lardons, retirez-les et faites colorer les morceaux de poulet sur toutes les faces.","Ajoutez les oignons et carottes émincés, flambez au cognac, puis saupoudrez de farine.","Mouillez avec le vin, ajoutez l’ail, le bouquet garni, sel et poivre.","Couvrez et laissez mijoter 1 h 30 à feu doux.","Ajoutez les champignons sautés et les lardons 20 minutes avant la fin."],
+a:"Un vin rouge simple mais tannique fait un meilleur coq au vin qu’un grand cru.",
+v:"Plan latéral sur une cocotte en fonte noire, cuisses de poulet et carottes dans une sauce lie-de-vin, lumière de fin de journée à travers une fenêtre à petits carreaux, 7 secondes, 16:9."},
+
+{id:"cassoulet",t:"Cassoulet",reg:"Languedoc",c:"Mijotés",e:"🫘",bg:"#d6a45e",p:40,k:150,d:"Difficile",b:8,u:"personnes",sf:[],
+o:"Toulouse, Carcassonne et Castelnaudary se disputent son origine depuis le XIVe siècle : trois villes, trois façons de compter les couches.",
+i:[[500,"g","de haricots lingots secs"],[4,"","cuisses de confit de canard"],[300,"g","de saucisse de Toulouse"],[200,"g","de poitrine de porc"],[1,"","oignon"],[3,"gousses","d’ail"],[2,"","tomates"],[1,"","carotte"],[1,"","bouquet garni"],[1,"c. à soupe","de graisse de canard"]],
+s:["Faites tremper les haricots la veille, puis cuisez-les 45 minutes avec la carotte et le bouquet garni.","Faites revenir la poitrine et la saucisse dans la graisse, ajoutez l’oignon, l’ail et les tomates concassées.","Ajoutez les haricots égouttés et 2 louches de leur eau de cuisson.","Disposez dans une terrine en alternant haricots et confit, enfournez 1 h 30 à 160 °C.","Cassez la croûte en surface 3 fois pendant la cuisson avec le dos d’une cuillère."],
+a:"Casser la croûte est le secret castelnaudarien : cela laisse la vapeur s’échapper et lie le plat.",
+v:"Plan fixe sur une terrine en terre cuite de cassoulet, croûte dorée craquelée, cuillère en bois qui la brise, vapeur qui monte, lumière chaude de four, 7 secondes, 16:9."},
+
+{id:"blanquette",t:"Blanquette de veau",reg:"National",c:"Mijotés",e:"🥘",bg:"#f0e3b8",p:30,k:90,d:"Moyen",b:6,u:"personnes",sf:[],
+o:"Plat des repas de fête populaires, la blanquette doit son nom à sa sauce blanche, sans coloration aucune.",
+i:[[1200,"g","de veau (épaule, tendron) en morceaux"],[3,"","carottes"],[1,"","oignon"],[250,"g","de champignons de Paris"],[40,"g","de beurre"],[40,"g","de farine"],[20,"cl","de crème fraîche"],[1,"","jaune d’œuf"],[1,"","citron"],[1,"","bouquet garni"]],
+s:["Couvrez le veau d’eau froide avec l’oignon, les carottes et le bouquet garni, portez à frémissement, écumez et salez.","Laissez cuire 1 heure à feu doux, puis filtrez le bouillon en réservant la viande et les carottes.","Faites un roux avec le beurre et la farine, puis versez 50 cl de bouillon en fouettant.","Ajoutez la viande, les carottes et les champignons, laissez mijoter 15 minutes.","Hors du feu, liez avec la crème, le jaune d’œuf et le jus de citron, sans refaire bouillir."],
+a:"Si la sauce bout après la liaison, le jaune d’œuf tourne : maintenez-la juste chaude.",
+v:"Plan en légère plongée sur une assiette creuse de blanquette, sauce ivoire nappante, riz blanc à côté, lumière douce et laiteuse de cuisine d’hiver, vaisselle blanche simple, 6 secondes, 16:9."},
+
+{id:"ratatouille",t:"Ratatouille",reg:"Provence",c:"Légumes",e:"🍆",bg:"#9cc5a1",p:25,k:50,d:"Facile",b:6,u:"personnes",sf:["tomate","aubergine","courgette"],
+o:"Chaque légume de la ratatouille se cuit traditionnellement à part, avant d’être réuni : c’est ce qui garde les saveurs distinctes.",
+i:[[2,"","aubergines"],[4,"","courgettes"],[4,"","tomates mûres"],[2,"","poivrons"],[2,"","oignons"],[3,"gousses","d’ail"],[2,"branches","de thym"],[6,"c. à soupe","d’huile d’olive"]],
+s:["Coupez tous les légumes en cubes réguliers.","Faites revenir les aubergines puis les courgettes séparément dans l’huile d’olive, et réservez.","Faites fondre les oignons et les poivrons 10 minutes, ajoutez l’ail et les tomates concassées.","Réunissez tous les légumes, ajoutez le thym, salez, poivrez et laissez mijoter 30 minutes à feu doux."],
+a:"Une ratatouille cuite à feu doux et remuée peu est bien meilleure qu’une ratatouille pressée.",
+v:"Plan en plongée sur une poêle de ratatouille colorée, aubergines et courgettes brillantes d’huile d’olive, thym frais, lumière de plein soleil provençal, 6 secondes, 16:9."},
+
+{id:"gratin-dauphinois",t:"Gratin dauphinois",reg:"Dauphiné",c:"Légumes",e:"🥔",bg:"#e8c872",p:20,k:70,d:"Facile",b:6,u:"personnes",sf:[],
+o:"Le vrai dauphinois ne contient pas de fromage : c’est une recette paysanne de crème et de pommes de terre, née dans le Dauphiné.",
+i:[[1000,"g","de pommes de terre à chair ferme"],[50,"cl","de crème liquide"],[25,"cl","de lait"],[1,"gousse","d’ail"],[20,"g","de beurre"],[1,"pincée","de noix de muscade"]],
+s:["Préchauffez le four à 160 °C, frottez un plat avec l’ail et beurrez-le généreusement.","Épluchez les pommes de terre et coupez-les en fines rondelles, sans les laver.","Portez la crème et le lait à frémissement avec le sel, le poivre et la muscade.","Disposez les rondelles dans le plat et versez le liquide chaud par-dessus.","Enfournez 1 heure, jusqu’à ce que le dessus soit doré et qu’un couteau s’enfonce sans résistance."],
+a:"Ne rincez surtout pas les pommes de terre : leur amidon épaissit la crème.",
+v:"Plan en plongée sur un gratin dauphinois doré et bouillonnant, cuillère qui enfonce dans les couches fondantes, lumière chaude de four, plat en terre, 6 secondes, 16:9."},
+
+{id:"hachis",t:"Hachis parmentier",reg:"National",c:"Légumes",e:"🥧",bg:"#d6a45e",p:30,k:35,d:"Facile",b:6,u:"personnes",sf:[],
+o:"Baptisé en hommage à Antoine Parmentier, qui a fait adopter la pomme de terre en France au XVIIIe siècle, ce hachis est la version ménagère du plat.",
+i:[[600,"g","de bœuf haché"],[1000,"g","de pommes de terre"],[1,"","oignon"],[20,"cl","de lait"],[50,"g","de beurre"],[60,"g","de gruyère râpé"]],
+s:["Cuisez les pommes de terre épluchées 20 minutes à l’eau salée, puis écrasez-les avec le lait et la moitié du beurre.","Faites revenir l’oignon haché, ajoutez la viande et cuisez 8 minutes, puis salez et poivrez.","Étalez la viande dans un plat beurré, recouvrez de purée, parsemez de gruyère et de noisettes de beurre.","Enfournez 20 minutes à 200 °C, jusqu’à ce que le dessus soit bien doré."],
+a:"Striez la purée à la fourchette avant d’enfourner : le dessus croustillera davantage.",
+v:"Plan serré sur un hachis parmentier qui sort du four, croûte de fromage dorée, vapeur qui s’échappe, lumière dorée de cuisine familiale, 6 secondes, 16:9."},
+
+{id:"quiche-lorraine",t:"Quiche lorraine",reg:"Lorraine",c:"Tartes salées",e:"🥧",bg:"#e8c872",p:20,k:40,d:"Facile",b:6,u:"parts",sf:[],
+o:"La vraie quiche lorraine ne contient pas de fromage : seulement des œufs, de la crème et des lardons, comme la faisaient les fermes lorraines.",
+i:[[1,"","pâte brisée"],[200,"g","de lardons fumés"],[3,"","œufs"],[20,"cl","de crème fraîche épaisse"],[20,"cl","de lait"],[1,"pincée","de noix de muscade"],[20,"g","de beurre"]],
+s:["Préchauffez le four à 180 °C, foncez un moule avec la pâte et piquez le fond.","Faites revenir les lardons à sec à la poêle, puis égouttez-les.","Battez les œufs avec la crème, le lait, la muscade, le sel et le poivre.","Répartissez les lardons sur la pâte, versez l’appareil et enfournez 35 à 40 minutes, jusqu’à ce que la quiche soit dorée et tremblotante au centre."],
+a:"Sortez la quiche quand le centre tremble encore : elle finit de prendre hors du four.",
+v:"Plan en plongée sur une quiche lorraine dorée sortant du four, couteau qui en découpe une part, appareil crémeux visible, lumière de cuisine familiale, 6 secondes, 16:9."},
+
+{id:"sole-meuniere",t:"Sole meunière",reg:"Normandie",c:"Poissons",e:"🐟",bg:"#e8c872",p:15,k:15,d:"Facile",b:4,u:"personnes",sf:["citron"],
+o:"Plat de la table bourgeoise du XIXe siècle, la sole meunière doit son nom à la farine dont on la saupoudre, comme le faisait le meunier.",
+i:[[2,"","soles entières vidées"],[60,"g","de beurre"],[2,"c. à soupe","de farine"],[1,"","citron"],[1,"c. à soupe","de persil plat ciselé"],[1,"c. à café","de sel fin"]],
+s:["Farinez les soles sur les deux faces et tapotez pour retirer l’excédent.","Faites mousser 30 g de beurre dans une grande poêle et cuisez les soles 4 à 5 minutes de chaque côté.","Réservez-les au chaud sur un plat.","Nettoyez la poêle, faites noisette le reste du beurre et ajoutez le jus d’un demi-citron.","Nappez les soles, parsemez de persil et servez avec des quartiers de citron."],
+a:"Un beurre noisette, pas un beurre noir : il doit sentir la noisette, jamais l’amer.",
+v:"Plan en plongée sur une sole meunière dorée, beurre noisette qui mousse au moment du service, persil et quartier de citron, lumière de bord de mer, 5 secondes, 16:9."},
+
+{id:"moules",t:"Moules marinières",reg:"Bretagne",c:"Poissons",e:"🦪",bg:"#9cc5a1",p:20,k:15,d:"Facile",b:4,u:"personnes",sf:[],
+o:"On les appelle marinières parce qu’elles se cuisaient à bord des bateaux, avec ce qu’on avait : du vin blanc et un oignon.",
+i:[[2,"kg","de moules de bouchot"],[1,"","échalote"],[2,"gousses","d’ail"],[20,"cl","de vin blanc sec"],[30,"g","de beurre"],[1,"","bouquet de persil"],[1,"pincée","de poivre"]],
+s:["Grattez et rincez les moules plusieurs fois, puis jetez celles qui sont ouvertes.","Faites suer l’échalote et l’ail hachés dans le beurre, puis versez le vin blanc.","Ajoutez les moules, couvrez et laissez cuire 6 à 8 minutes à feu vif en secouant la casserole.","Parsemez de persil et servez dès que les moules sont toutes ouvertes."],
+a:"Jetez sans hésiter toute moule restée fermée après cuisson.",
+v:"Plan en plongée sur une marmite de moules marinières ouvertes, persil frais, vapeur de vin blanc, lumière grise de bord de mer breton, 6 secondes, 16:9."},
+
+{id:"magret",t:"Magret de canard",reg:"Sud-Ouest",c:"Viandes",e:"🦆",bg:"#a3213f",p:10,k:25,d:"Moyen",b:4,u:"personnes",sf:[],
+o:"Le magret est né dans le Gers, quand on a eu l’idée de cuisiner le filet du canard gras comme une pièce de bœuf.",
+i:[[2,"","magrets de canard"],[2,"c. à soupe","de miel"],[1,"c. à soupe","de vinaigre balsamique"],[1,"c. à café","de fleur de sel"],[1,"c. à café","de poivre concassé"]],
+s:["Sortez les magrets 20 minutes avant cuisson et quadrillez la peau au couteau sans entailler la chair.","Posez-les côté peau dans une poêle froide, puis montez à feu moyen et laissez fondre la graisse 8 minutes.","Retirez l’excès de graisse, retournez-les et cuisez 4 à 5 minutes côté chair.","Déglacez la poêle avec le vinaigre et le miel, puis badigeonnez les magrets.","Laissez reposer 5 minutes sous une feuille d’aluminium, salez à la fleur de sel et tranchez en biais."],
+a:"La cuisson commence toujours à poêle froide : la graisse fond lentement et la peau devient croustillante.",
+v:"Plan en plongée sur un magret tranché, peau dorée croustillante, tranches rosées en éventail, sauce miellée brillante, lumière de fin de journée, ardoise et bois, 6 secondes, 16:9."},
+
+{id:"gigot",t:"Gigot d’agneau",reg:"National",c:"Viandes",e:"🍖",bg:"#b0405a",p:15,k:75,d:"Facile",b:6,u:"personnes",sf:[],
+o:"Le gigot pascal est une tradition française depuis le Moyen Âge, où l’agneau symbolisait le renouveau du printemps.",
+i:[[1.8,"kg","de gigot d’agneau"],[4,"gousses","d’ail"],[2,"branches","de romarin"],[40,"g","de beurre"],[1,"kg","de pommes de terre"],[20,"cl","de bouillon"]],
+s:["Préchauffez le four à 210 °C et piquez le gigot d’éclats d’ail et de romarin.","Badigeonnez-le de beurre mou, salez et poivrez généreusement.","Disposez les pommes de terre en rondelles dans le plat, ajoutez le bouillon et posez le gigot dessus.","Enfournez 15 minutes à 210 °C, puis baissez à 180 °C et poursuivez 1 heure en arrosant régulièrement.","Laissez reposer 15 minutes sous une feuille d’aluminium avant de trancher."],
+a:"Un gigot rosé se cuit à 60 °C à cœur : sortez-le quand le thermomètre l’indique.",
+v:"Plan serré sur un gigot d’agneau tranché, chair rosée, jus qui perle, romarin frais, lumière de fenêtre dorée, planche en bois et couteau de découpe, 6 secondes, 16:9."},
+
+{id:"poulet-roti",t:"Poulet rôti du dimanche",reg:"National",c:"Viandes",e:"🍗",bg:"#f2c94c",p:15,k:80,d:"Facile",b:4,u:"personnes",sf:[],
+o:"Le poulet rôti du dimanche est devenu un rituel français au XXe siècle, quand la volaille est devenue accessible à tous.",
+i:[[1,"","poulet fermier (1,6 kg)"],[50,"g","de beurre mou"],[1,"","oignon"],[4,"gousses","d’ail"],[1,"c. à soupe","de thym"],[800,"g","de pommes de terre"]],
+s:["Préchauffez le four à 200 °C et sortez le poulet 30 minutes avant cuisson.","Frottez-le de beurre, de thym, de sel et de poivre, puis glissez l’ail et un demi-oignon à l’intérieur.","Posez-le dans un plat avec les pommes de terre coupées et le reste de l’oignon.","Enfournez 1 h 15 en arrosant de jus toutes les 20 minutes.","Laissez reposer 10 minutes sous une feuille d’aluminium avant de découper."],
+a:"Piquez la cuisse : le jus doit sortir clair, jamais rosé.",
+v:"Plan en contre-plongée sur un poulet rôti doré dans un plat en fonte, pommes de terre croustillantes autour, main qui arrose à la cuillère, lumière chaude de dimanche midi, 6 secondes, 16:9."},
+
+{id:"tarte-pommes",t:"Tarte aux pommes",reg:"Normandie",c:"Desserts",e:"🍎",bg:"#e5736e",p:25,k:35,d:"Facile",b:6,u:"parts",sf:["pomme"],
+o:"La tarte aux pommes est le dessert normand par excellence : le beurre et les pommes du pays font tout le travail.",
+i:[[1,"","pâte brisée"],[5,"","pommes Golden"],[40,"g","de sucre"],[20,"g","de beurre"],[1,"c. à café","de cannelle"]],
+s:["Préchauffez le four à 180 °C, garnissez un moule avec la pâte et piquez le fond.","Épluchez les pommes, coupez-les en fines lamelles et disposez-les en rosace.","Parsemez de sucre, de cannelle et de petits morceaux de beurre.","Enfournez 35 minutes, jusqu’à ce que les bords des pommes soient dorés."],
+a:"Un voile de compote sous les pommes apporte du moelleux et évite la tarte sèche.",
+v:"Plan en plongée sur une tarte aux pommes dorée, lamelles caramélisées en rosace, part découpée, lumière de cuisine normande, 6 secondes, 16:9."},
+
+{id:"clafoutis",t:"Clafoutis aux cerises",reg:"Limousin",c:"Desserts",e:"🍒",bg:"#c8324f",p:15,k:40,d:"Facile",b:6,u:"parts",sf:["cerise"],
+o:"Le clafoutis limousin se fait traditionnellement avec les noyaux : ils parfument la pâte d’une amande discrète.",
+i:[[500,"g","de cerises"],[100,"g","de farine"],[80,"g","de sucre"],[3,"","œufs"],[30,"cl","de lait"],[20,"g","de beurre"]],
+s:["Mélangez la farine et le sucre, ajoutez les œufs, puis versez le lait en fouettant.","Laissez reposer la pâte 30 minutes.","Préchauffez le four à 180 °C et beurrez un plat.","Répartissez les cerises lavées et équeutées, puis versez la pâte.","Enfournez 35 à 40 minutes : le clafoutis doit gonfler et dorer."],
+a:"Avec les noyaux, prévenez les convives : c’est meilleur mais il faut faire attention.",
+v:"Plan en plongée sur un clafoutis aux cerises gonflé, cerises rouges brillantes affleurant la pâte, saupoudrage de sucre glace, lumière d’été, 6 secondes, 16:9."},
+
+{id:"tatin",t:"Tarte Tatin",reg:"Sologne",c:"Desserts",e:"🍏",bg:"#e8a15b",p:20,k:40,d:"Moyen",b:6,u:"parts",sf:["pomme"],
+o:"Les sœurs Tatin auraient renversé leur tarte aux pommes par accident à Lamotte-Beuvron : le dessert le plus célèbre de France serait né d’une maladresse.",
+i:[[6,"","pommes Reine des reinettes"],[100,"g","de sucre"],[60,"g","de beurre"],[1,"","pâte feuilletée"]],
+s:["Préchauffez le four à 190 °C.","Faites un caramel à sec avec le sucre dans un moule allant au four, puis ajoutez le beurre en morceaux.","Disposez les pommes épluchées et coupées en quartiers bien serrés sur le caramel.","Recouvrez de pâte feuilletée en rentrant les bords à l’intérieur.","Enfournez 35 à 40 minutes, puis attendez 5 minutes avant de démouler d’un geste sûr."],
+a:"Démoulez tant que la tarte est chaude : le caramel fige en refroidissant.",
+v:"Plan sur une tarte Tatin qui vient d’être retournée, caramel ambré qui coule sur les pommes, vapeur, lumière chaude de cuisine, 6 secondes, 16:9."},
+
+{id:"creme-brulee",t:"Crème brûlée",reg:"National",c:"Desserts",e:"🍮",bg:"#f2c94c",p:15,k:50,d:"Moyen",b:4,u:"personnes",sf:[],
+o:"La crème brûlée serait apparue dans les cuisines des grandes maisons au XVIIe siècle, mais c’est au XXe siècle qu’elle est devenue un classique de bistrot.",
+i:[[50,"cl","de crème liquide entière"],[5,"","jaunes d’œufs"],[80,"g","de sucre"],[1,"gousse","de vanille"],[50,"g","de cassonade"]],
+s:["Préchauffez le four à 110 °C et faites chauffer la crème avec la vanille fendue.","Fouettez les jaunes avec le sucre sans blanchir, puis versez la crème chaude en filet.","Répartissez dans des ramequins et cuisez 45 minutes au four : la crème doit rester tremblotante.","Laissez refroidir puis réservez 2 heures au frais.","Saupoudrez de cassonade et caramélisez au chalumeau juste avant de servir."],
+a:"Une crème brûlée se cuit doucement : si elle bout, elle devient granuleuse.",
+v:"Plan macro sur une crème brûlée, chalumeau qui caramélise la cassonade, croûte qui se craquelle sous la cuillère, lumière tamisée de bistrot, 6 secondes, 16:9."},
+
+{id:"tarte-citron",t:"Tarte au citron meringuée",reg:"National",c:"Desserts",e:"🍋",bg:"#f2c94c",p:35,k:30,d:"Difficile",b:6,u:"parts",sf:["citron"],
+o:"La tarte au citron meringuée est un grand classique de la pâtisserie française du XIXe siècle, popularisé par les maisons parisiennes.",
+i:[[1,"","pâte sablée"],[3,"","citrons non traités"],[150,"g","de sucre"],[4,"","œufs"],[30,"g","de maïzena"],[50,"g","de beurre"],[100,"g","de sucre glace"]],
+s:["Foncez un moule avec la pâte, piquez et cuisez à blanc 20 minutes à 180 °C.","Portez le jus et les zestes des citrons à ébullition avec 100 g de sucre.","Fouettez les jaunes avec la maïzena, versez le jus chaud dessus, puis remettez sur le feu jusqu’à épaississement.","Hors du feu, incorporez le beurre et versez la crème sur le fond de tarte refroidi.","Montez les blancs avec 50 g de sucre, garnissez la tarte et passez sous le gril 3 minutes."],
+a:"Une meringue juste dorée, jamais brune : surveillez-la sous le gril sans quitter le four.",
+v:"Plan en plongée sur une tarte au citron meringuée, meringue dorée en vague, part découpée laissant voir la crème citron brillante, lumière vive et fraîche, 6 secondes, 16:9."},
+
+{id:"quatre-quarts",t:"Quatre-quarts",reg:"Bretagne",c:"Goûters",e:"🍰",bg:"#f2c94c",p:15,k:45,d:"Facile",b:8,u:"parts",sf:[],
+o:"Son nom dit tout : quatre ingrédients à poids égal, œufs, sucre, beurre et farine. C’est le gâteau breton des goûters d’après-midi.",
+i:[[3,"","œufs (environ 180 g)"],[180,"g","de sucre"],[180,"g","de beurre mou"],[180,"g","de farine"],[0.5,"sachet","de levure"],[1,"pincée","de sel"]],
+s:["Préchauffez le four à 180 °C et beurrez un moule à cake.","Travaillez le beurre mou avec le sucre jusqu’à obtenir une texture crémeuse.","Ajoutez les œufs un par un, puis la farine mélangée à la levure et au sel.","Versez dans le moule et enfournez 45 minutes.","Vérifiez avec la pointe d’un couteau, qui doit ressortir sèche."],
+a:"Pesez les œufs avec leur coquille : le reste suit à poids égal.",
+v:"Plan en plongée sur un quatre-quarts tranché, mie serrée et dorée, miettes sur une planche en bois, bol de lait à côté, lumière de goûter breton, 5 secondes, 16:9."},
+
+{id:"madeleines",t:"Madeleines de Commercy",reg:"Lorraine",c:"Goûters",e:"🐚",bg:"#e8c872",p:20,k:12,d:"Facile",b:12,u:"madeleines",sf:["citron"],
+o:"La madeleine de Commercy, en Lorraine, est devenue célèbre grâce à Proust, mais elle se vendait déjà sur le quai de la gare au XIXe siècle.",
+i:[[3,"","œufs"],[130,"g","de sucre"],[150,"g","de farine"],[130,"g","de beurre"],[0.5,"sachet","de levure"],[1,"","zeste de citron"]],
+s:["Faites fondre le beurre et laissez-le tiédir.","Fouettez les œufs avec le sucre et le zeste jusqu’à ce que le mélange blanchisse.","Ajoutez la farine et la levure, puis le beurre fondu, et mélangez sans trop travailler.","Réservez la pâte 1 heure au frais : c’est ce qui donne la bosse.","Remplissez les moules aux trois quarts et enfournez 10 à 12 minutes à 200 °C."],
+a:"Le choc thermique pâte froide / four chaud fait lever la fameuse bosse.",
+v:"Plan serré sur des madeleines dorées à la bosse bien marquée, sortant d’un moule en métal, sucre glace qui tombe, lumière de goûter, 5 secondes, 16:9."},
+
+{id:"confiture-fraises",t:"Confiture de fraises",reg:"National",c:"Confitures",e:"🍓",bg:"#e5736e",p:20,k:30,d:"Facile",b:4,u:"pots de 250 g",sf:["fraise"],
+o:"Les confitures ménagères sont nées de la nécessité de garder les fruits d’été : au XIXe siècle, chaque foyer avait sa bassine en cuivre.",
+i:[[1,"kg","de fraises"],[800,"g","de sucre à confiture"],[1,"","citron"]],
+s:["Équeutez les fraises et coupez-les en morceaux, puis mélangez-les au sucre et au jus de citron.","Laissez macérer 2 heures : le sucre doit tirer le jus des fruits.","Portez à ébullition et laissez cuire 20 à 25 minutes à feu vif en écumant.","Vérifiez la prise en déposant une goutte sur une assiette froide.","Remplissez les pots stérilisés brûlants, fermez et retournez-les 5 minutes."],
+a:"Une confiture trop cuite devient pâteuse : arrêtez dès que la goutte se fige.",
+v:"Plan en plongée sur une bassine en cuivre de confiture de fraises, écumoire qui retire l’écume, vapeur sucrée, lumière de fin d’été, 6 secondes, 16:9."}
+];
+
+const LS = {
+  get(k,d){ try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d} },
+  set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} }
+};
+const state = {
+  favs: LS.get("lto_favs", []),
+  courses: LS.get("lto_courses", []),
+  cat: "Tout",
+  q: "",
+  filterReg: "",
+  filterDiff: "",
+  filterDuree: "",
+  filterFruit: "",
+  portions: {}
+};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtMin = m => m<60 ? m+" min" : Math.floor(m/60)+" h"+(m%60?" "+(m%60):"");
+const total = r => r.p + r.k;
+const byId = id => RECETTES.find(r => r.id === id);
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove("show"), 2400);
+}
+
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const host = document.createElement("div");
+  host.className = "confetti";
+  document.body.appendChild(host);
+  const colors = ["#a3213f","#f2c94c","#4f7a5a","#e8a15b","#c8324f"];
+  for(let i=0;i<24;i++){
+    const p = document.createElement("i");
+    p.style.left = (40+Math.random()*20)+"%";
+    p.style.background = colors[i%colors.length];
+    p.style.borderRadius = Math.random()>.5?"50%":"2px";
+    p.style.animationDelay = (Math.random()*.2)+"s";
+    p.style.animationDuration = (1+Math.random()*.6)+"s";
+    host.appendChild(p);
+  }
+  setTimeout(()=>host.remove(), 2000);
+}
+
+function saveFavs(){ LS.set("lto_favs", state.favs); syncCounts(); }
+function syncCounts(){
+  $$("[data-fav-count]").forEach(e=>{e.textContent = state.favs.length||""; e.hidden = !state.favs.length});
+  $$("[data-course-count]").forEach(e=>{e.textContent = state.courses.length||""; e.hidden = !state.courses.length});
+}
+function toggleFav(id){
+  const has = state.favs.includes(id);
+  state.favs = has ? state.favs.filter(x=>x!==id) : [...state.favs, id];
+  saveFavs();
+  if(!has) confetti();
+  toast(has ? "Retiré des favoris" : "Ajouté aux favoris ♥");
+  $$(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{
+    b.setAttribute("aria-pressed", String(!has));
+    b.textContent = has ? "♡" : "♥";
+  });
+}
+
+(function initTheme(){
+  const saved = LS.get("lto_theme", null);
+  if(saved) document.documentElement.dataset.theme = saved;
+  else if(matchMedia("(prefers-color-scheme:dark)").matches) document.documentElement.dataset.theme = "dark";
+  const btn = $("#themeBtn");
+  const sync = ()=>{
+    const dark = document.documentElement.dataset.theme === "dark";
+    btn.textContent = dark ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", dark ? "Passer en thème clair" : "Passer en thème sombre");
+  };
+  btn.onclick = ()=>{
+    const dark = document.documentElement.dataset.theme === "dark";
+    document.documentElement.dataset.theme = dark ? "light" : "dark";
+    LS.set("lto_theme", document.documentElement.dataset.theme);
+    sync();
+  };
+  sync();
+})();
+
+$("#menuBtn").onclick = ()=>{
+  const nav = $("#nav");
+  const open = nav.classList.toggle("open");
+  $("#menuBtn").setAttribute("aria-expanded", String(open));
+  $("#menuBtn").textContent = open ? "✕" : "☰";
+};
+
+(function initFx(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cv = $("#fx");
+  const ctx = cv.getContext("2d");
+  let W, H, parts = [];
+  function resize(){
+    W = cv.width = innerWidth * devicePixelRatio;
+    H = cv.height = innerHeight * devicePixelRatio;
+    cv.style.width = innerWidth+"px";
+    cv.style.height = innerHeight+"px";
+  }
+  resize();
+  addEventListener("resize", resize);
+  const N = 26;
+  for(let i=0;i<N;i++){
+    parts.push({
+      x: Math.random()*W, y: Math.random()*H,
+      r: (Math.random()*2+1)*devicePixelRatio,
+      vx: (Math.random()-.5)*.15*devicePixelRatio,
+      vy: (Math.random()-.5)*.15*devicePixelRatio,
+      c: ["168,33,63","242,201,76","79,122,90"][i%3]
+    });
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${p.c},.35)`;
+      ctx.fill();
+    });
+    for(let i=0;i<parts.length;i++){
+      for(let j=i+1;j<parts.length;j++){
+        const a=parts[i], b=parts[j];
+        const dx=a.x-b.x, dy=a.y-b.y;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if(d < 140*devicePixelRatio){
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle = `rgba(28,42,33,${.08*(1-d/(140*devicePixelRatio))})`;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+(function initFloat(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const host = $("#float");
+  const fruits = ["🍎","🍐","🍒","🍑","🍋","🍓","🍇","🥕","🧅","🍅","🥖","🧄","🥬","🍊"];
+  for(let i=0;i<12;i++){
+    const s = document.createElement("span");
+    s.className = "float-item";
+    s.textContent = fruits[i%fruits.length];
+    s.style.left = (Math.random()*92+2)+"%";
+    s.style.fontSize = (18+Math.random()*26)+"px";
+    s.style.animationDuration = (28+Math.random()*26)+"s";
+    s.style.animationDelay = -(Math.random()*30)+"s";
+    host.appendChild(s);
+  }
+})();
+
+function artSVG(r, opts={}){
+  const id = "g_" + r.id;
+  const big = opts.large;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : ${esc(r.t)}">
+    <defs>
+      <radialGradient id="${id}" cx="30%" cy="30%" r="90%">
+        <stop offset="0%" stop-color="${r.bg}" stop-opacity=".95"/>
+        <stop offset="100%" stop-color="${r.bg}" stop-opacity="1"/>
+      </radialGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <rect width="400" height="300" fill="url(#${id})"/>
+    <circle cx="60" cy="60" r="42" fill="rgba(255,255,255,.35)" filter="url(#soft)"/>
+    <circle cx="340" cy="240" r="70" fill="rgba(0,0,0,.12)" filter="url(#soft)"/>
+    <circle cx="320" cy="80" r="22" fill="rgba(255,255,255,.5)"/>
+    <circle cx="80" cy="230" r="12" fill="rgba(255,255,255,.55)"/>
+    <circle cx="110" cy="90" r="6" fill="rgba(0,0,0,.18)"/>
+    <circle cx="280" cy="180" r="8" fill="rgba(0,0,0,.15)"/>
+    <text x="200" y="200" text-anchor="middle" font-size="${big?150:130}" style="filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))">${r.e}</text>
+  </svg>`;
+}
+
+function cardHTML(r){
+  const fav = state.favs.includes(r.id);
+  return `<article class="card reveal">
+    <a class="card-link" href="#/recette/${encodeURIComponent(r.id)}">
+      <div class="card-art">${artSVG(r)}</div>
+      <div class="card-body">
+        <div class="card-reg">${esc(r.reg)} · ${esc(r.c)}</div>
+        <h3>${esc(r.t)}</h3>
+        <div class="card-meta">
+          <span>⏱ ${fmtMin(total(r))}</span>
+          <span>🎚 ${esc(r.d)}</span>
+          <span>👥 ${r.b}</span>
+        </div>
+      </div>
+    </a>
+    <button class="card-fav" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favori">${fav?"♥":"♡"}</button>
+  </article>`;
+}
+
+function bindCards(root=document){
+  root.querySelectorAll(".card-fav").forEach(b=>{
+    b.addEventListener("click", e=>{
+      e.preventDefault(); e.stopPropagation();
+      toggleFav(b.dataset.fav);
+    });
+  });
+  reveal(root);
+}
+
+let revealIO = null;
+function reveal(root=document){
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches){
+    root.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));
+    return;
+  }
+  if(!revealIO){
+    revealIO = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){ en.target.classList.add("in"); revealIO.unobserve(en.target); }
+      });
+    }, {threshold:.08, rootMargin:"0px 0px -40px 0px"});
+  }
+  root.querySelectorAll(".reveal:not(.in)").forEach((e,i)=>{
+    e.style.transitionDelay = ((i%3)*60)+"ms";
+    revealIO.observe(e);
+  });
+}
+
+const app = $("#app");
+
+function viewHome(){
+  const featured = RECETTES.slice(0,6);
+  app.innerHTML = `
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow">Gratuit · Sans pub · Sans inscription</span>
+      <h1 class="hero-title">Le grand livre des <em>recettes</em> de grand-mère</h1>
+      <p class="lead">Vingt plats mijotés, tartes, gratins et desserts français, expliqués pas à pas, comme on les transmettait dans les cuisines d’autrefois.</p>
+      <div class="hero-cta">
+        <a href="#/catalogue" class="btn btn-primary">Explorer le catalogue →</a>
+        <a href="#/saisons" class="btn btn-ghost">Fruits de saison</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>20</strong><span>recettes détaillées</span></div>
+        <div class="stat"><strong>0 €</strong><span>pour toujours</span></div>
+        <div class="stat"><strong>7</strong><span>familles de plats</span></div>
+      </div>
+    </div>
+    <div class="scene-wrap">
+      <svg class="scene" viewBox="0 0 360 320" role="img" aria-label="Une marmite qui mijote entourée de fruits">
+        <circle cx="180" cy="170" r="140" fill="#f2c94c" opacity=".35"/>
+        <g class="bob d1"><text x="30" y="90" font-size="56">🍎</text></g>
+        <g class="bob d2"><text x="260" y="80" font-size="56">🍒</text></g>
+        <g class="bob d3"><text x="20" y="240" font-size="52">🍋</text></g>
+        <g class="bob"><text x="270" y="235" font-size="52">🥕</text></g>
+        <path class="steam" pathLength="100" d="M150 130c-12-14 12-24 0-40"/>
+        <path class="steam" pathLength="100" style="animation-delay:-1s" d="M180 130c-12-14 12-24 0-40"/>
+        <path class="steam" pathLength="100" style="animation-delay:-2s" d="M210 130c-12-14 12-24 0-40"/>
+        <rect x="95" y="185" width="22" height="10" rx="5" fill="#3b4a40"/>
+        <rect x="243" y="185" width="22" height="10" rx="5" fill="#3b4a40"/>
+        <rect x="115" y="165" width="130" height="90" rx="18" fill="#4f7a5a"/>
+        <rect x="108" y="152" width="144" height="14" rx="7" fill="#3b4a40"/>
+        <circle cx="180" cy="147" r="7" fill="#3b4a40"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>À découvrir <em>en ce moment</em></h2>
+        <p class="sub">Six recettes à la une, à cuisiner dès ce soir.</p>
+      </div>
+      <a href="#/catalogue" class="btn btn-ghost">Tout voir →</a>
+    </div>
+    <div class="grid">${featured.map(cardHTML).join("")}</div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Les <em>familles</em> de plats</h2>
+        <p class="sub">Du pot-au-feu au quatre-quarts, il y a de quoi tenir un an de tablée.</p>
+      </div>
+    </div>
+    <div class="pills">
+      ${["Soupes","Mijotés","Légumes","Tartes salées","Poissons","Viandes","Desserts","Goûters","Confitures"]
+        .map(c=>`<a class="pill" href="#/catalogue" data-cat-filter="${esc(c)}">${esc(c)}</a>`).join("")}
+    </div>
+  </section>
+  `;
+  bindCards();
+  app.querySelectorAll("[data-cat-filter]").forEach(a=>{
+    a.addEventListener("click", ()=>{ state.cat = a.dataset.catFilter; });
+  });
+}
+
+function viewCatalogue(){
+  const cats = ["Tout", ...new Set(RECETTES.map(r=>r.c))];
+  const regions = [...new Set(RECETTES.map(r=>r.reg))].sort();
+  const diffs = ["Facile","Moyen","Difficile"];
+  const fruits = [...new Set(RECETTES.flatMap(r=>r.sf))].sort();
+
+  app.innerHTML = `
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Le <em>catalogue</em></h2>
+        <p class="sub">${RECETTES.length} recettes à filtrer, trier et dévorer des yeux.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <input type="search" id="q" placeholder="Chercher un plat, un ingrédient…" value="${esc(state.q)}" aria-label="Rechercher">
+      </label>
+      <select id="fReg" class="pill" style="padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--head);font-weight:600;font-size:.9rem">
+        <option value="">Toutes les régions</option>
+        ${regions.map(r=>`<option value="${esc(r)}"${state.filterReg===r?" selected":""}>${esc(r)}</option>`).join("")}
+      </select>
+      <select id="fDiff" class="pill" style="padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--head);font-weight:600;font-size:.9rem">
+        <option value="">Toutes difficultés</option>
+        ${diffs.map(d=>`<option value="${d}"${state.filterDiff===d?" selected":""}>${d}</option>`).join("")}
+      </select>
+      <select id="fDuree" class="pill" style="padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--head);font-weight:600;font-size:.9rem">
+        <option value="">Toutes durées</option>
+        <option value="30"${state.filterDuree==="30"?" selected":""}>≤ 30 min</option>
+        <option value="60"${state.filterDuree==="60"?" selected":""}>≤ 1 h</option>
+        <option value="120"${state.filterDuree==="120"?" selected":""}>≤ 2 h</option>
+        <option value="999"${state.filterDuree==="999"?" selected":""}>2 h et +</option>
+      </select>
+      <select id="fFruit" class="pill" style="padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--head);font-weight:600;font-size:.9rem">
+        <option value="">Tous fruits</option>
+        ${fruits.map(f=>`<option value="${esc(f)}"${state.filterFruit===f?" selected":""}>${esc(f)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="pills" role="group" aria-label="Catégories">
+      ${cats.map(c=>`<button class="pill" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(c)}</button>`).join("")}
+    </div>
+    <div id="results" class="grid"></div>
+  </section>
+  `;
+  $$("[data-cat]").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat; viewCatalogue();});
+  $("#q").oninput = e => { state.q = e.target.value; renderResults(); };
+  $("#fReg").onchange = e => { state.filterReg = e.target.value; renderResults(); };
+  $("#fDiff").onchange = e => { state.filterDiff = e.target.value; renderResults(); };
+  $("#fDuree").onchange = e => { state.filterDuree = e.target.value; renderResults(); };
+  $("#fFruit").onchange = e => { state.filterFruit = e.target.value; renderResults(); };
+  renderResults();
+}
+
+function filterRecipes(){
+  const q = state.q.trim().toLowerCase();
+  return RECETTES.filter(r=>{
+    if(state.cat !== "Tout" && r.c !== state.cat) return false;
+    if(state.filterReg && r.reg !== state.filterReg) return false;
+    if(state.filterDiff && r.d !== state.filterDiff) return false;
+    if(state.filterDuree && total(r) > Number(state.filterDuree)) return false;
+    if(state.filterFruit && !r.sf.includes(state.filterFruit)) return false;
+    if(q){
+      const hay = (r.t+" "+r.reg+" "+r.c+" "+r.i.map(i=>i[2]).join(" ")).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderResults(){
+  const list = filterRecipes();
+  const host = $("#results");
+  if(!host) return;
+  if(!list.length){
+    host.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      <div class="big">🍽️</div>
+      <h3>Aucune recette ne correspond</h3>
+      <p>Essayez de retirer un filtre ou de chercher autre chose.</p>
+    </div>`;
+    return;
+  }
+  host.innerHTML = list.map(cardHTML).join("");
+  bindCards(host);
+}
+
+function viewRecipe(id){
+  const r = byId(id);
+  if(!r){ app.innerHTML = `<div class="wrap" style="padding:80px 0;text-align:center"><h2>Recette introuvable</h2><p><a href="#/catalogue">Retour au catalogue</a></p></div>`; return; }
+  const n = state.portions[r.id] || r.b;
+  state.portions[r.id] = n;
+  const fav = state.favs.includes(r.id);
+
+  app.innerHTML = `
+  <div class="wrap recipe-page">
+    <a href="javascript:history.back()" class="back">← Retour</a>
+    <header class="recipe-header">
+      <span class="eyebrow">${esc(r.reg)} · ${esc(r.c)}</span>
+      <h1>${esc(r.t)}</h1>
+      <div class="recipe-meta">
+        <div class="m"><span>Préparation</span><strong>${fmtMin(r.p)}</strong></div>
+        <div class="m"><span>Cuisson</span><strong>${fmtMin(r.k)}</strong></div>
+        <div class="m"><span>Total</span><strong>${fmtMin(total(r))}</strong></div>
+        <div class="m"><span>Difficulté</span><strong>${esc(r.d)}</strong></div>
+      </div>
+    </header>
+    <div class="recipe-hero">${artSVG(r,{large:true})}</div>
+
+    <div class="histoire">${esc(r.o)}</div>
+
+    <div class="servings">
+      <span>Pour</span>
+      <button id="mn" aria-label="Moins de portions">−</button>
+      <span class="num" id="nb">${n} ${esc(r.u)}</span>
+      <button id="pl" aria-label="Plus de portions">+</button>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h4>Ingrédients</h4>
+        <ul class="ing" id="ingList">${ingredientsHTML(r,n)}</ul>
+      </div>
+      <div>
+        <h4>Préparation</h4>
+        <ol class="steps" id="stepsList">${r.s.map((s,i)=>`<li style="--i:${i}">${esc(s)}</li>`).join("")}</ol>
+      </div>
+    </div>
+
+    <div class="tip"><strong>Le conseil de mamie</strong><p>${esc(r.a)}</p></div>
+
+    <div class="actions">
+      <button class="btn btn-accent" id="cookBtn">👨‍🍳 Mode cuisson</button>
+      <button class="btn btn-ghost" id="shopBtn">🛒 Ajouter aux courses</button>
+      <button class="btn btn-ghost" id="favBtn" aria-pressed="${fav}">${fav?"♥ Retirer":"♡ Favori"}</button>
+      <button class="btn btn-ghost" id="printBtn">🖨️ Imprimer</button>
+    </div>
+
+    <details style="margin-top:40px;padding:20px;background:var(--surface);border-radius:16px;border:1px solid var(--line)">
+      <summary style="cursor:pointer;font-family:var(--head);font-weight:700;font-size:1.05rem">🎬 Prompt vidéo IA (5–8 s)</summary>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:.95rem">Colle ce prompt dans ton générateur vidéo préféré, puis enregistre la vidéo sous <code>videos/${esc(r.id)}.mp4</code>. Le site la lira automatiquement.</p>
+      <p style="margin:10px 0 0;padding:14px;background:var(--bg);border-radius:10px;font-family:var(--body);font-style:italic">${esc(r.v)}</p>
+    </details>
+  </div>
+  `;
+
+  $("#mn").onclick = ()=>{ if(state.portions[r.id] > 1){ state.portions[r.id]--; viewRecipe(id); } };
+  $("#pl").onclick = ()=>{ if(state.portions[r.id] < 24){ state.portions[r.id]++; viewRecipe(id); } };
+  $("#ingList").querySelectorAll("input[type=checkbox]").forEach(c=>{
+    c.onchange = ()=> c.parentElement.style.textDecoration = c.checked ? "line-through" : "";
+  });
+  $("#stepsList").querySelectorAll("li").forEach(l=>{
+    l.onclick = ()=> l.classList.toggle("done");
+  });
+  $("#cookBtn").onclick = ()=> openCook(r);
+  $("#shopBtn").onclick = ()=>{
+    const scaled = r.i.map(i=>({text:`${fmtQty(i[0]*state.portions[r.id])} ${i[1]} ${i[2]}`.trim()}));
+    state.courses = [...state.courses, ...scaled];
+    LS.set("lto_courses", state.courses);
+    syncCounts();
+    toast("Ingrédients ajoutés à la liste de courses 🛒");
+    confetti();
+  };
+  $("#favBtn").onclick = ()=>{ toggleFav(r.id); viewRecipe(id); };
+  $("#printBtn").onclick = ()=> print();
+  bindCards();
+}
+
+function fmtQty(q){
+  if(Number.isInteger(q)) return String(q);
+  return String(Math.round(q*10)/10).replace(".",",");
+}
+function ingredientsHTML(r,n){
+  const k = n / r.b;
+  return r.i.map(i=>`<li><label><input type="checkbox"><span>${fmtQty(i[0]*k)} ${esc(i[1])} ${esc(i[2])}</span></label></li>`).join("");
+}
+
+const SAISON = {
+  "janvier":{e:["🍊","🍐","🥝"],n:"Orange, poire, kiwi, citron, chou, endive, potiron"},
+  "février":{e:["🍊","🥝","🥬"],n:"Orange, kiwi, citron, endive, poireau, potiron"},
+  "mars":{e:["🍏","🥝","🥬"],n:"Pomme, kiwi, citron, épinard, rhubarbe, navet"},
+  "avril":{e:["🍓","🥬","🌱"],n:"Fraise, rhubarbe, citron, asperge, petit pois, radis"},
+  "mai":{e:["🍓","🍒","🌱"],n:"Fraise, cerise, rhubarbe, asperge, fève, tomate"},
+  "juin":{e:["🍒","🍓","🍑"],n:"Cerise, fraise, framboise, abricot, courgette, tomate"},
+  "juillet":{e:["🍑","🫐","🍇"],n:"Abricot, pêche, framboise, myrtille, melon, courgette"},
+  "août":{e:["🍑","🍇","🍈"],n:"Pêche, prune, melon, figue, myrtille, raisin, tomate"},
+  "septembre":{e:["🍇","🍎","🍐"],n:"Raisin, figue, pomme, poire, prune, coing, tomate"},
+  "octobre":{e:["🍎","🍐","🌰"],n:"Pomme, poire, raisin, coing, châtaigne, potiron"},
+  "novembre":{e:["🍎","🍊","🌰"],n:"Pomme, poire, coing, châtaigne, orange, potiron"},
+  "décembre":{e:["🍊","🍏","🥝"],n:"Orange, clémentine, pomme, poire, kiwi, chou"}
+};
+
+function viewSaisons(){
+  const nowMonth = new Date().getMonth();
+  const months = Object.keys(SAISON);
+  app.innerHTML = `
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Fruits & légumes <em>de saison</em></h2>
+        <p class="sub">Mois par mois, ce qui est bon, local et pas cher. Cuisiner de saison, c’est cuisiner avec la nature.</p>
+      </div>
+    </div>
+    <div class="seasons">
+      ${months.map((m,i)=>`
+        <div class="month ${i===nowMonth?"current":""}">
+          ${i===nowMonth?'<div class="now">En ce moment</div>':''}
+          <h5>${m}</h5>
+          <div class="fruits">${SAISON[m].e.join(" ")}</div>
+          <div class="names">${esc(SAISON[m].n)}</div>
+        </div>
+      `).join("")}
+    </div>
+  </section>
+  `;
+}
+
+function viewFavs(){
+  const list = state.favs.map(byId).filter(Boolean);
+  app.innerHTML = `
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Vos <em>favoris</em></h2>
+        <p class="sub">${list.length ? list.length+" recette"+(list.length>1?"s":"")+" dans votre carnet." : "Votre carnet de recettes est vide pour l’instant."}</p>
+      </div>
+    </div>
+    ${list.length ? `<div class="grid">${list.map(cardHTML).join("")}</div>` : `
+      <div class="empty">
+        <div class="big">♥</div>
+        <h3>Aucun favori pour le moment</h3>
+        <p>Cliquez sur le petit cœur d’une recette pour la retrouver ici.</p>
+        <p><a href="#/catalogue" class="btn btn-primary">Parcourir le catalogue</a></p>
+      </div>
+    `}
+  </section>
+  `;
+  bindCards();
+}
+
+function viewCourses(){
+  app.innerHTML = `
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Votre liste de <em>courses</em></h2>
+        <p class="sub">${state.courses.length ? state.courses.length+" article"+(state.courses.length>1?"s":"")+" sur la liste." : "Votre liste est vide. Ajoutez les ingrédients d’une recette pour commencer."}</p>
+      </div>
+      ${state.courses.length?`<button class="btn btn-ghost" id="clearAll">🗑️ Vider la liste</button>`:""}
+    </div>
+    ${state.courses.length ? `
+      <ul class="shop-list" id="shop">
+        ${state.courses.map((c,i)=>`
+          <li>
+            <input type="checkbox" id="c${i}" ${c.done?"checked":""}>
+            <label for="c${i}" class="shop-text">${esc(c.text)}</label>
+            <button class="shop-remove" data-i="${i}" aria-label="Retirer">✕</button>
+          </li>
+        `).join("")}
+      </ul>
+    ` : `
+      <div class="empty">
+        <div class="big">🛒</div>
+        <h3>Rien à acheter</h3>
+        <p>Ouvrez une recette et cliquez sur « Ajouter aux courses ».</p>
+        <p><a href="#/catalogue" class="btn btn-primary">Voir les recettes</a></p>
+      </div>
+    `}
+  </section>
+  `;
+  const clr = $("#clearAll");
+  if(clr) clr.onclick = ()=>{ state.courses = []; LS.set("lto_courses", state.courses); syncCounts(); viewCourses(); };
+  $$("#shop input[type=checkbox]").forEach((c,i)=>{
+    c.onchange = ()=>{ state.courses[i].done = c.checked; LS.set("lto_courses", state.courses); c.closest("li").classList.toggle("done", c.checked); };
+    if(state.courses[i].done) c.closest("li").classList.add("done");
+  });
+  $$(".shop-remove").forEach(b=>{
+    b.onclick = ()=>{ state.courses.splice(Number(b.dataset.i),1); LS.set("lto_courses", state.courses); syncCounts(); viewCourses(); };
+  });
+}
+
+let cookState = { steps: [], i: 0, timer: null, remaining: 0 };
+function openCook(r){
+  cookState = { steps: r.s, i: 0, timer: null, remaining: 0, recipe: r };
+  const host = $("#cookMode");
+  host.classList.add("open");
+  host.innerHTML = `
+    <div class="cook-inner">
+      <div class="cook-top">
+        <span class="cook-progress">${esc(r.t)}</span>
+        <button class="icon-btn" id="cookClose" aria-label="Fermer">✕</button>
+      </div>
+      <div class="cook-bar"><div class="cook-bar-fill" id="cookFill"></div></div>
+      <div class="cook-step">
+        <div class="cook-step-num" id="cookNum">1</div>
+        <div class="cook-step-text" id="cookText"></div>
+        <div class="timer">
+          <button data-t="180">3 min</button>
+          <button data-t="300">5 min</button>
+          <button data-t="600">10 min</button>
+          <button data-t="0">Reset</button>
+          <span class="disp" id="timerDisp">00:00</span>
+        </div>
+      </div>
+      <div class="cook-controls">
+        <button class="btn btn-ghost" id="cookPrev">← Précédent</button>
+        <button class="btn btn-accent" id="cookNext">Suivant →</button>
+      </div>
+    </div>
+  `;
+  $("#cookClose").onclick = closeCook;
+  $("#cookPrev").onclick = ()=>{ if(cookState.i > 0){ cookState.i--; renderCookStep(); } };
+  $("#cookNext").onclick = ()=>{
+    if(cookState.i < cookState.steps.length-1){ cookState.i++; renderCookStep(); }
+    else { closeCook(); toast("Bon appétit ! 🍽️"); confetti(); }
+  };
+  $$(".timer button").forEach(b=>{
+    b.onclick = ()=>{
+      const t = Number(b.dataset.t);
+      if(t===0){ stopTimer(); return; }
+      startTimer(t);
+    };
+  });
+  document.addEventListener("keydown", cookKeys);
+  renderCookStep();
+  document.documentElement.style.overflow = "hidden";
+}
+function cookKeys(e){
+  if(e.key === "ArrowRight"){ $("#cookNext")?.click(); }
+  if(e.key === "ArrowLeft"){ $("#cookPrev")?.click(); }
+  if(e.key === "Escape"){ closeCook(); }
+}
+function closeCook(){
+  stopTimer();
+  const host = $("#cookMode");
+  host.classList.remove("open");
+  host.innerHTML = "";
+  document.removeEventListener("keydown", cookKeys);
+  document.documentElement.style.overflow = "";
+}
+function renderCookStep(){
+  const n = cookState.steps.length;
+  $("#cookNum").textContent = cookState.i+1;
+  $("#cookText").textContent = cookState.steps[cookState.i];
+  $("#cookFill").style.width = ((cookState.i+1)/n*100)+"%";
+  const el = $("#cookText");
+  el.style.animation = "none";
+  requestAnimationFrame(()=>{ el.style.animation = "stepIn .35s"; });
+}
+function startTimer(seconds){
+  stopTimer();
+  cookState.remaining = seconds;
+  updateTimerDisp();
+  cookState.timer = setInterval(()=>{
+    cookState.remaining--;
+    updateTimerDisp();
+    if(cookState.remaining <= 0) stopTimer(true);
+  }, 1000);
+}
+function stopTimer(beep){
+  if(cookState.timer){ clearInterval(cookState.timer); cookState.timer = null; }
+  if(beep){
+    updateTimerDisp();
+    try{
+      const ctx = new (window.AudioContext||window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880; o.type = "sine";
+      g.gain.setValueAtTime(.001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.25, ctx.currentTime+.02);
+      g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+.6);
+      o.start(); o.stop(ctx.currentTime+.65);
+      setTimeout(()=>ctx.close(), 800);
+    }catch(e){}
+    toast("⏰ Minuteur terminé !");
+    cookState.remaining = 0;
+    updateTimerDisp();
+  }
+}
+function updateTimerDisp(){
+  const d = $("#timerDisp");
+  if(!d) return;
+  const s = cookState.remaining || 0;
+  d.textContent = String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+
+function route(){
+  const hash = location.hash.replace(/^#/, "") || "/";
+  const parts = hash.split("/").filter(Boolean);
+  const view = parts[0] || "";
+  $$("nav a").forEach(a=>{
+    const target = a.getAttribute("data-nav");
+    const active = ("/"+view) === target || (target==="/" && view==="");
+    a.setAttribute("aria-current", active ? "page" : "false");
+  });
+  $("#nav").classList.remove("open");
+  $("#menuBtn").setAttribute("aria-expanded","false");
+  $("#menuBtn").textContent = "☰";
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+  if(view === "" || view === "/") return viewHome();
+  if(view === "catalogue") return viewCatalogue();
+  if(view === "recette" && parts[1]) return viewRecipe(decodeURIComponent(parts[1]));
+  if(view === "saisons") return viewSaisons();
+  if(view === "favoris") return viewFavs();
+  if(view === "courses") return viewCourses();
+  viewHome();
+}
+
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", ()=>{
+  syncCounts();
+  route();
+});
+if(document.readyState !== "loading"){ syncCounts(); route(); }
+</script>
+</body>
+</html>
